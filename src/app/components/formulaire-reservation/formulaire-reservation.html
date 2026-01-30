@@ -1,0 +1,83 @@
+<div class="container py-5">
+  <div class="text-center">
+    <h3 class="text-uppercase mb-5 mt-5">N'hésitez pas à réserver</h3>
+  </div>
+
+  <form id="monFormulaire" class="row g-4" [formGroup]="formulaire" (ngSubmit)="soumettre()">
+    <div class="col-md-6 text-center">
+      <label class="form-label" for="restau">Restaurant</label>
+      <select
+        class="form-control"
+        formControlName="restau"
+        [class.is-invalid]="formulaire.get('restau')?.invalid && formulaire.get('restau')?.touched"
+        (change)="maFonction($event)"
+      >
+        <option value="" selected disabled>Choisissez votre restaurant</option>
+        @for (adresse of listeAdresse; track adresse.id) {
+          <option [value]="adresse.id">{{ adresse.nom }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="col-md-6 text-center">
+      <label class="form-label" for="nbPersonne">Nombre de personnes</label>
+      <input
+        type="number"
+        class="form-control"
+        placeholder="Combien de personnes ?"
+        formControlName="nbPersonne"
+        [class.is-invalid]="
+          formulaire.get('nbPersonne')?.invalid && formulaire.get('nbPersonne')?.touched
+        "
+      />
+    </div>
+
+    <div class="col-md-6 text-center">
+      <label class="form-label" for="date">Date</label>
+      <input
+        type="date"
+        class="form-control"
+        formControlName="date"
+        [class.is-invalid]="formulaire.get('date')?.invalid && formulaire.get('date')?.touched"
+      />
+    </div>
+
+    <div class="col-md-6 text-center">
+      <label class="form-label" for="heure">Heure</label>
+      <input
+        type="time"
+        class="form-control"
+        formControlName="heure"
+        [class.is-invalid]="formulaire.get('heure')?.invalid && formulaire.get('heure')?.touched"
+      />
+    </div>
+
+    <div class="col-12 text-center">
+      <label class="form-label" for="text">Message</label>
+      <textarea
+        class="form-control"
+        rows="5"
+        placeholder="Votre message ici..."
+        formControlName="text"
+        [class.is-invalid]="formulaire.get('text')?.invalid && formulaire.get('text')?.touched"
+      ></textarea>
+    </div>
+
+    <div class="col-12 text-center">
+      <button
+        type="submit"
+        class="btn btn-outline-danger fw-bolder"
+        [disabled]="formulaire.invalid"
+      >
+        ENVOYER LA RÉSERVATION
+      </button>
+    </div>
+  </form>
+
+  <div class="alert alert-success d-none text-center" role="alert" id="confirmation">
+    Votre réservation a bien été prise en compte.
+  </div>
+  <div class="alert alert-danger d-none text-center" role="alert" id="erreur">
+    Votre réservation n'a pas pu être prise en compte, désolé.
+  </div>
+</div>

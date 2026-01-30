@@ -1,0 +1,11 @@
+<app-menu  [liens]="dataMenu"></app-menu>
+<app-header></app-header>
+<app-nos-adresses [listeAdresse]="dataAdresses"></app-nos-adresses>
+<app-bandeau-rouge></app-bandeau-rouge>
+<div class="container">
+  <app-savoir-faire [savoirFaire]="dataAtricles()[0]"></app-savoir-faire>
+  <app-reseaux-sociaux [Postreseau]="dataReseaux()"></app-reseaux-sociaux>
+  <app-contact [contact]="dataAtricles()[1]"></app-contact>
+  <app-formulaire-reservation [listeAdresse]="dataAdresses()"></app-formulaire-reservation>
+</div>
+<app-footer></app-footer>

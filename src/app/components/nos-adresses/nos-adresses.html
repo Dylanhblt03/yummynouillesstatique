@@ -1,0 +1,17 @@
+<div class="container">
+    <div class="nos_adresses mb-5">
+        <div class="text-center">
+            <h3 class="text-uppercase mb-5">Nos adresses</h3>
+        </div>
+        <div class="text-center d-md-flex justify-content-md-between">
+            @for(adresse of listeAdresse; track adresse.id) {
+                <div class="d-inline-block text-start mb-3">    
+                    <img [src]="adresse.photoUrl" class="img-fluid" alt="{{ adresse.nom }}"/>
+                    <h4>{{ adresse.nom }}</h4>
+                    <p>{{ adresse.adresseRue }}</p>
+                    <p>{{ adresse.adresseCPVille }}</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
